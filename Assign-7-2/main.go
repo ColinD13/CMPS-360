@@ -1,4 +1,3 @@
-
 package main
 
 import (
@@ -6,6 +5,7 @@ import (
 	"strings"
 )
 
+//setup struct
 type Booking struct {
 	FirstName string
 	LastName  string
@@ -14,6 +14,7 @@ type Booking struct {
 }
 
 func main() {
+	//basic setup
 	capacity := 50
 	remainingTickets := capacity
 
@@ -28,11 +29,14 @@ func main() {
 		fmt.Println(session)
 	}
 
+	//main loop structure
 	for remainingTickets > 0 {
 		fmt.Println("\nRemaining tickets:", remainingTickets)
 
+		//get the input
 		booking := getInput()
 
+		//validate the booking is good
 		if validateBooking(booking, remainingTickets) {
 			bookings = append(bookings, booking)
 			remainingTickets -= booking.Tickets
@@ -68,6 +72,7 @@ func main() {
 func getInput() Booking {
 	var booking Booking
 
+	//gather the input for the booking
 	fmt.Print("Enter first name: ")
 	fmt.Scanln(&booking.FirstName)
 
@@ -90,6 +95,7 @@ func getInput() Booking {
 }
 
 func validateBooking(booking Booking, remainingTickets int) bool {
+	//make sure the booking is valod
 	if booking.FirstName == "" || booking.LastName == "" {
 		fmt.Println("Names cannot be blank.")
 		return false
@@ -115,6 +121,7 @@ func validateBooking(booking Booking, remainingTickets int) bool {
 }
 
 func displayBookings(bookings []Booking, remainingTickets int) {
+	//show each booking already booked
 	fmt.Println("\n--- Customer Bookings ---")
 
 	for _, booking := range bookings {
@@ -126,6 +133,7 @@ func displayBookings(bookings []Booking, remainingTickets int) {
 }
 
 func displaySummary(bookings []Booking, capacity int, remainingTickets int) {
+	//display the total summary
 	fmt.Println("\n--- Final Summary ---")
 	fmt.Println("Total bookings:", len(bookings))
 	fmt.Println("Tickets sold:", capacity-remainingTickets)
