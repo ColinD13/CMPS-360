@@ -1,13 +1,13 @@
 import pandas as pd
 import streamlit as st
 
-# Dashboard title
+# title of dashboard
 st.title("Football Quarterback Statistics Dashboard")
 
-# Load CSV data
+# load csv information
 df = pd.read_csv("players.csv")
 
-# Filter players by team
+# filter the players by their team
 selectedTeam = st.selectbox(
     "Select a Team",
     ["All Teams"] + df["Team"].unique().tolist()
@@ -16,13 +16,13 @@ selectedTeam = st.selectbox(
 if selectedTeam != "All Teams":
     df = df[df["Team"] == selectedTeam]
 
-# Calculate KPIs
+# get the KPIs
 totalPlayers = len(df)
 totalYards = df["PassYards"].sum()
 totalTD = df["TD"].sum()
 totalINT = df["INT"].sum()
 
-# Display KPIs
+# display the kpis
 st.header("Key Performance Indicators")
 
 col1, col2, col3, col4 = st.columns(4)
@@ -32,14 +32,14 @@ col2.metric("Passing Yards", totalYards)
 col3.metric("Touchdowns", totalTD)
 col4.metric("Interceptions", totalINT)
 
-# Bar chart
+# make the bar chart
 st.header("Passing Yards by Player")
 st.bar_chart(df.set_index("Player")["PassYards"])
 
-# Scatter chart
+# make the scatter chart
 st.header("Touchdowns vs. Interceptions")
 st.scatter_chart(df, x="INT", y="TD", color="Player")
 
-# Display underlying data
+# display the data
 st.header("Player Statistics")
 st.dataframe(df)
