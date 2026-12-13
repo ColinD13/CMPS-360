@@ -35,7 +35,6 @@ def collect_standings():
             if not {"Team", *STAT_COLUMNS}.issubset(headers):
                 continue
 
-            # Team names are linked. The surrounding text may include playoff markers.
             for team_row in rows[index + 1:]:
                 cells = team_row.find_all(["th", "td"], recursive=False)
                 if len(cells) != len(headers) or not team_row.get_text(strip=True):
